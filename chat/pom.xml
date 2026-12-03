@@ -41,7 +41,22 @@
       <version>2.0.13</version>
       <scope>runtime</scope>
     </dependency>
-    
+
+        <!-- ===== MONGO >>> NUEVO ===== -->
+    <!-- Driver oficial de MongoDB para Java -->
+    <dependency>
+      <groupId>org.mongodb</groupId>
+      <artifactId>mongodb-driver-sync</artifactId>
+      <version>5.2.1</version>
+    </dependency>
+    <!-- Carga las variables del fichero .env -->
+    <dependency>
+      <groupId>io.github.cdimascio</groupId>
+      <artifactId>dotenv-java</artifactId>
+      <version>3.2.0</version>
+    </dependency>
+    <!-- ===== MONGO <<< FIN ===== -->
+
   </dependencies>
 
   <build>

@@ -40,12 +40,26 @@ public class SesionCliente implements CanalCliente {
         }
     }
 
+    // private void manejarUnirse(String linea) throws ProtocoloException {
+    //     Protocolo.Unirse unirse = Protocolo.leerUnirse(linea);
+    //     usuarioId = unirse.usuarioId();
+    //     gestor.unir(unirse.conversacionId(), this);
+    //     System.out.println(usuarioId + " se unió a " + unirse.conversacionId());
+    // }
+
+        // ===== MONGO >>> CAMBIADO =====
     private void manejarUnirse(String linea) throws ProtocoloException {
         Protocolo.Unirse unirse = Protocolo.leerUnirse(linea);
         usuarioId = unirse.usuarioId();
         gestor.unir(unirse.conversacionId(), this);
         System.out.println(usuarioId + " se unió a " + unirse.conversacionId());
+
+        // Al entrar, el cliente recibe los últimos mensajes. Solo a ÉL: no se
+        // reparte al resto de la conversación.
+        enviar(Protocolo.historialJson(
+                unirse.conversacionId(), gestor.historial(unirse.conversacionId())));
     }
+    // ===== MONGO <<< FIN =====
 
     private void manejarEnviar(String linea) throws ProtocoloException {
         Protocolo.Enviar enviar = Protocolo.leerEnviar(linea);

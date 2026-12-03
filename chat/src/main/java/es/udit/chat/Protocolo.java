@@ -1,5 +1,9 @@
 package es.udit.chat;
 
+// Arriba, con los demás imports:
+// ===== MONGO >>> NUEVO =====
+import java.util.List;
+// ===== MONGO <<< FIN =====
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -18,6 +22,10 @@ public final class Protocolo {
     public static final String ENVIAR = "ENVIAR";
     public static final String MENSAJE = "MENSAJE";
     public static final String ERROR = "ERROR";
+    // Junto a las otras constantes de eventos (UNIRSE, ENVIAR, MENSAJE, ERROR):
+// ===== MONGO >>> NUEVO =====
+    public static final String HISTORIAL = "HISTORIAL";
+// ===== MONGO <<< FIN =====
 
     // --- Códigos de error (los mismos que en docs/diseno-chat.md, apartado 4.4) ---
     public static final String FORMATO_INVALIDO = "FORMATO_INVALIDO";
@@ -117,6 +125,18 @@ public final class Protocolo {
         objeto.addProperty("mensaje", mensaje);
         return GSON.toJson(objeto);
     }
+
+    // En la sección ESCRIBIR, debajo de errorJson:
+// ===== MONGO >>> NUEVO =====
+    /** Construye {"evento":"HISTORIAL","conversacionId":"...","mensajes":[...]}. */
+    public static String historialJson(String conversacionId, List<Mensaje> mensajes) {
+        JsonObject objeto = new JsonObject();
+        objeto.addProperty("evento", HISTORIAL);
+        objeto.addProperty("conversacionId", conversacionId);
+        objeto.add("mensajes", GSON.toJsonTree(mensajes)); // la lista de mensajes
+        return GSON.toJson(objeto);
+    }
+// ===== MONGO <<< FIN =====
 
     // ------------------------------------------------------------------
     // Métodos auxiliares (privados: solo los usa esta clase)
